@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>RekaPola – Studio Rekayasa Motif Wastra &amp; Generator Cetak Biru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/studio.css">
+</head>
+<body>
+  <!-- Icon sprite: Lucide outline icons (ISC license) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2l8 5H4z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-octagon-x" viewBox="0 0 24 24"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86z"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  </svg>
+
+  <a class="sr-only" href="#workspace">Lewati ke area kerja</a>
+
+  <!-- ================= Top bar: app-level actions ================= -->
+  <header class="topbar">
+    <button class="btn btn-ghost btn-icon" id="toggle-library-btn" type="button"
+      aria-label="Tampilkan atau sembunyikan panel pustaka" aria-controls="pane-left" aria-expanded="true"
+      title="Panel pustaka">
+      <svg class="icon" aria-hidden="true"><use href="#i-panel-left"></use></svg>
+    </button>
+
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">RP</span>
+      <h1 class="brand-name">RekaPola</h1>
+      <span class="brand-sub">Studio Rekayasa Motif Wastra &amp; Generator Cetak Biru</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="topbar-group">
+      <button class="btn btn-ghost credit-btn" id="credit-btn" type="button" title="Saldo kredit (klik untuk top up)">
+        <svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>
+        <span><span class="num" id="credit-count">–</span><span class="btn-label-optional"> kredit</span></span>
+        <span class="sr-only">, top up kredit</span>
+      </button>
+
+      <button class="btn btn-ghost" id="governance-btn" type="button" title="Hak budaya, lisensi MoU &amp; royalti sanggar">
+        <svg class="icon" aria-hidden="true"><use href="#i-landmark"></use></svg>
+        <span class="btn-label-optional">Hak Budaya</span>
+        <span class="sr-only">Hak budaya dan royalti</span>
+      </button>
+
+      <button class="btn btn-ghost btn-icon hide-sm" id="theme-toggle-btn" type="button"
+        aria-label="Ganti ke tema terang" title="Ganti tema">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+      </button>
+
+      <span class="divider-v hide-sm" aria-hidden="true"></span>
+
+      <div class="account">
+        <label class="sr-only" for="account-switcher">Akun demo aktif</label>
+        <select class="select" id="account-switcher"></select>
+        <span class="badge" id="plan-badge">FREE</span>
+        <button class="btn hide-sm" id="upgrade-btn" type="button">Upgrade ke Pro</button>
+      </div>
+
+      <div class="menu-wrap">
+        <div class="split-btn">
+          <button class="btn btn-primary" id="export-png-btn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span class="btn-label-optional">Export Cetak Biru Panel (PNG)</span>
+            <span class="sr-only">Export Cetak Biru Panel PNG</span>
+          </button>
+          <button class="btn btn-primary" id="export-menu-btn" type="button" aria-controls="export-menu"
+            aria-label="Format ekspor lainnya">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </button>
+        </div>
+        <ul class="menu" id="export-menu" role="menu" aria-label="Format ekspor" hidden>
+          <li role="none">
+            <button class="menu-item" role="menuitem" type="button" data-value="PNG" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+              <span>Cetak Biru Panel (PNG)<span class="menu-item-desc">72 DPI Free · 300 DPI Pro</span></span>
+            </button>
+          </li>
+          <li role="none">
+            <button class="menu-item" role="menuitem" type="button" data-value="DXF" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+              <span>Pola CAD (.DXF)<span class="menu-item-desc">Skala 1:1 · CLO 3D, Optitex, plotter</span></span>
+              <span class="badge badge-pro menu-meta" data-cad-badge>Segera Hadir (CAD 1:1)</span>
+            </button>
+          </li>
+          <li role="none">
+            <button class="menu-item" role="menuitem" type="button" data-value="PDF" tabindex="-1">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+              <span>Pola Potong (.PDF)<span class="menu-item-desc">Skala 1:1 · tanda registrasi</span></span>
+              <span class="badge badge-pro menu-meta" data-cad-badge>Segera Hadir (CAD 1:1)</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio" id="studio">
+    <!-- ================= Left pane: library & layers ================= -->
+    <aside class="pane pane-left" id="pane-left" aria-label="Pustaka motif dan layer">
+      <section class="section" aria-labelledby="library-title">
+        <div class="section-head">
+          <h2 class="section-title" id="library-title">Pustaka Motif</h2>
+          <span class="hint num" id="motif-count"></span>
+        </div>
+        <div class="library-tools">
+          <div class="input-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <label class="sr-only" for="motif-search">Cari motif</label>
+            <input class="input" id="motif-search" type="search" placeholder="Cari motif atau daerah" autocomplete="off">
+          </div>
+          <div class="segmented" role="group" aria-label="Filter tradisi">
+            <button class="btn" type="button" data-tradition-filter="ALL" aria-pressed="true">Semua</button>
+            <button class="btn" type="button" data-tradition-filter="BATIK" aria-pressed="false">Batik</button>
+            <button class="btn" type="button" data-tradition-filter="SONGKET" aria-pressed="false">Songket</button>
+          </div>
+        </div>
+        <ul class="motif-list" id="motif-catalog-list"></ul>
+      </section>
+
+      <section class="section" aria-labelledby="layers-title">
+        <div class="section-head">
+          <h2 class="section-title" id="layers-title">Layer</h2>
+          <button class="btn btn-sm" id="add-custom-layer-btn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Layer
+          </button>
+        </div>
+        <ul class="layer-list" id="layer-manager-list" aria-label="Daftar layer"></ul>
+        <div class="layer-props" id="layer-props"></div>
+      </section>
+    </aside>
+
+    <!-- ================= Center: workspace ================= -->
+    <section class="workspace" id="workspace" aria-label="Area kerja" tabindex="-1">
+      <div class="workspace-bar">
+        <div class="tablist" role="tablist" aria-label="Mode area kerja" id="workspace-tabs">
+          <button class="tab" role="tab" type="button" id="tab-canvas" data-tab="canvas"
+            aria-controls="panel-canvas" aria-selected="true">Kanvas Motif</button>
+          <button class="tab" role="tab" type="button" id="tab-extractor" data-tab="extractor"
+            aria-controls="panel-extractor" aria-selected="false" tabindex="-1">Ekstraktor Parameter Visual</button>
+          <button class="tab" role="tab" type="button" id="tab-blueprint" data-tab="blueprint"
+            aria-controls="panel-blueprint" aria-selected="false" tabindex="-1">Cetak Biru Panel</button>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Riwayat dan tampilan">
+          <button class="btn btn-ghost btn-icon" id="undo-btn" type="button" aria-label="Undo" title="Undo (Ctrl+Z)">
+            <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="redo-btn" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+            <svg class="icon" aria-hidden="true"><use href="#i-redo"></use></svg>
+          </button>
+          <span class="hint num" id="history-counter" title="Langkah riwayat tersimpan (maks. 25)">0/25</span>
+          <span class="divider-v" aria-hidden="true"></span>
+          <button class="btn btn-ghost btn-icon" id="zoom-out-btn" type="button" aria-label="Perkecil tampilan" title="Perkecil">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"></use></svg>
+          </button>
+          <output class="zoom-value num" id="zoom-label" aria-label="Level zoom">100%</output>
+          <button class="btn btn-ghost btn-icon" id="zoom-in-btn" type="button" aria-label="Perbesar tampilan" title="Perbesar">
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>
+          </button>
+          <button class="btn btn-ghost btn-icon" id="zoom-reset-btn" type="button" aria-label="Reset zoom ke 100%" title="Reset zoom">
+            <svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel: Kanvas Motif -->
+      <div class="tabpanel" role="tabpanel" id="panel-canvas" aria-labelledby="tab-canvas">
+        <div class="context-bar" role="toolbar" aria-label="Edit elemen terpilih">
+          <button class="btn btn-ghost btn-sm" id="el-grow-btn" type="button" title="Perbesar elemen terpilih">
+            <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg>Perbesar
+          </button>
+          <button class="btn btn-ghost btn-sm" id="el-shrink-btn" type="button" title="Perkecil elemen terpilih">
+            <svg class="icon" aria-hidden="true"><use href="#i-minimize"></use></svg>Perkecil
+          </button>
+          <button class="btn btn-ghost btn-sm" id="el-rotate-btn" type="button" title="Putar elemen terpilih 45°">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-cw"></use></svg>Putar 45°
+          </button>
+          <button class="btn btn-ghost btn-sm" id="el-delete-btn" type="button" title="Hapus elemen terpilih (Delete)">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Hapus
+          </button>
+          <span class="divider-v" aria-hidden="true"></span>
+          <button class="btn btn-ghost btn-sm" id="el-reset-btn" type="button" title="Susun ulang seluruh pola">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>Reset Pola
+          </button>
+        </div>
+        <p class="hint" id="canvas-hint">Klik elemen untuk memilih, seret untuk menggeser, scroll untuk mengubah ukuran.</p>
+        <div class="stage" id="pattern-stage">
+          <canvas id="pattern-canvas" width="600" height="600" aria-label="Kanvas rekayasa motif wastra"></canvas>
+        </div>
+      </div>
+
+      <!-- Panel: Ekstraktor Parameter Visual -->
+      <div class="tabpanel" role="tabpanel" id="panel-extractor" aria-labelledby="tab-extractor" hidden>
+        <div class="extractor">
+          <div class="extractor-head">
+            <h2 class="extractor-title">Ekstraktor Parameter Visual</h2>
+            <span class="badge">Lokal · maks. 512×512 px</span>
+          </div>
+          <p class="extractor-desc">
+            Ambil palet warna dominan (K-Means), kompleksitas kontur (Sobel → depth), dan orde simetri dari foto kain.
+            Gambar diproses di peramban dan tidak diunggah ke server.
+          </p>
+
+          <button class="dropzone" id="cv-dropzone" type="button" aria-describedby="cv-dropzone-help">
+            <span id="cv-dropzone-content">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+              <span class="dropzone-title">Tarik foto kain ke sini atau klik untuk memilih</span>
+            </span>
+            <span class="hint" id="cv-dropzone-help">JPG, PNG, atau WEBP · maksimal 5 MB</span>
+          </button>
+          <input type="file" id="cv-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+          <p class="field-error" id="cv-error" role="alert" hidden></p>
+
+          <div class="extractor-actions">
+            <button class="btn" id="cv-load-sample-btn" type="button">Gunakan Sampel Kain</button>
+            <button class="btn btn-primary" id="cv-run-extract-btn" type="button">Ekstrak Parameter (1 kredit)</button>
+          </div>
+
+          <div class="cv-summary" id="cv-analysis-output" hidden></div>
+        </div>
+      </div>
+
+      <!-- Panel: Cetak Biru Panel -->
+      <div class="tabpanel" role="tabpanel" id="panel-blueprint" aria-labelledby="tab-blueprint" hidden>
+        <div class="context-bar">
+          <label class="context-field" for="select-garment-size">Ukuran
+            <select class="select" id="select-garment-size">
+              <option value="S">S</option>
+              <option value="M" selected>M (standar)</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </label>
+          <span class="divider-v" aria-hidden="true"></span>
+          <label class="context-field" for="select-pattern-mode">Geometri
+            <select class="select" id="select-pattern-mode">
+              <option value="CAD_BEZIER" selected>Pola garmen CAD 1:1 (kurva kerung)</option>
+              <option value="BASIC_RECT">Panel persegi dasar</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="blueprint-hint">Target produk diatur di panel kanan. Garis merah putus-putus = kampuh 1 cm.</p>
+        <div class="stage">
+          <canvas id="blueprint-canvas" width="760" height="480" aria-label="Pratinjau cetak biru panel produksi"></canvas>
+        </div>
+      </div>
+
+      <footer class="statusbar">
+        <span class="status-item"><span class="status-dot" aria-hidden="true"></span><span id="telemetry-render">Memuat kanvas…</span></span>
+        <span class="status-item" id="telemetry-cv">Ekstraktor siap</span>
+      </footer>
+    </section>
+
+    <!-- ================= Right pane: inspector ================= -->
+    <aside class="pane pane-right" aria-label="Inspektor">
+      <section class="section" aria-labelledby="pakem-title">
+        <div class="section-head">
+          <h2 class="section-title" id="pakem-title">Validasi Pakem</h2>
+        </div>
+        <div class="field">
+          <label class="field-label" for="select-product-target">Target produk</label>
+          <select class="select" id="select-product-target">
+            <option value="kemeja_formal">Kemeja Formal</option>
+            <option value="busana_adat">Busana Adat &amp; Resmi</option>
+            <option value="tote_bag">Tote Bag Kasual</option>
+            <option value="kemasan">Kemasan Kriya &amp; Box</option>
+            <option value="alas_kaki">Alas Kaki / Sandal</option>
+          </select>
+        </div>
+        <div id="pakem-status-card" class="pakem-card" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="param-title">
+        <div class="section-head">
+          <h2 class="section-title" id="param-title">Fraktal Rekursif &amp; Simetri Parametrik</h2>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="engine-label">Mesin pola</span>
+          <div class="segmented" role="group" aria-labelledby="engine-label">
+            <button class="btn" type="button" id="mode-batik-btn" aria-pressed="true">Vektor Batik</button>
+            <button class="btn" type="button" id="mode-songket-btn" aria-pressed="false">Grid Tenun</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="slider-depth">Kedalaman fraktal <output class="num" id="val-depth" for="slider-depth">3</output></label>
+          <input type="range" id="slider-depth" min="1" max="5" value="3">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="select-symmetry">Grup simetri</label>
+          <select class="select" id="select-symmetry">
+            <option value="fold2">Simetri Lipat 2 (Bilateral)</option>
+            <option value="fold4">Simetri Lipat 4 (Ceplok / Kawung)</option>
+            <option value="radial4">Rotasi Radial 4</option>
+            <option value="radial6">Rotasi Radial 6</option>
+            <option value="radial8">Rotasi Radial 8 (Roset)</option>
+            <option value="glide">Refleksi Glide (Parang Diagonal)</option>
+            <option value="grid">Grid Pakan-Lungsin (Songket)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="slider-density">Kerapatan tiling <output class="num" id="val-density" for="slider-density">5×5</output></label>
+          <input type="range" id="slider-density" min="1" max="10" value="5">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="slider-scale">Skala motif <output class="num" id="val-scale" for="slider-scale">100%</output></label>
+          <input type="range" id="slider-scale" min="50" max="140" value="100">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="slider-rotation">Orientasi <output class="num" id="val-rotation" for="slider-rotation">0°</output></label>
+          <input type="range" id="slider-rotation" min="0" max="90" value="0">
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="color-title">
+        <div class="section-head">
+          <h2 class="section-title" id="color-title">Warna</h2>
+        </div>
+        <div class="palette-grid" id="traditional-palettes" role="group" aria-label="Palet tradisional"></div>
+        <div id="color-layer-pickers"></div>
+        <div class="pro-lock" id="pro-color-lock" hidden>
+          <span class="pro-lock-text">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            Warna bebas &amp; CMYK khusus Pro
+          </span>
+          <button class="btn btn-sm" id="pro-color-unlock-btn" type="button">Buka</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Shared modal dialog -->
+  <dialog class="dialog" id="studio-modal" aria-labelledby="modal-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="modal-title" data-dialog-title></h2>
+      </div>
+      <div class="dialog-body" id="modal-body" data-dialog-body></div>
+      <div class="dialog-foot">
+        <button class="btn" type="button" id="modal-cancel-btn" data-dialog-cancel>Tutup</button>
+        <button class="btn btn-primary" type="button" id="modal-confirm-btn" data-dialog-primary hidden></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script type="module" src="./src/app/studioApp.js"></script>
+</body>
+</html>

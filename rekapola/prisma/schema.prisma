@@ -1,0 +1,133 @@
+// ============================================================================
+// RekaPola v1.0 - Prisma Schema (PostgreSQL Production Database Architecture)
+// Implements Section 3 of PRD: users, credit_ledger, motifs, pakem_rules, royalty_logs
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FREE_USER
+  PRO_USER
+  SANGGAR_PARTNER
+  ADMIN_CURATOR
+}
+
+enum SubscriptionTier {
+  FREE
+  PRO
+}
+
+enum TraditionType {
+  BATIK
+  SONGKET
+}
+
+enum CurationStatus {
+  OPEN_LITERATURE
+  SANGGAR_CURATED
+}
+
+enum PakemStatus {
+  ALLOWED
+  WARN
+  RESTRICTED
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  PAID
+}
+
+model User {
+  id            String           @id @default(uuid())
+  email         String           @unique
+  name          String
+  role          UserRole         @default(FREE_USER)
+  tier          SubscriptionTier @default(FREE)
+  proExpiresAt  DateTime?        @map("pro_expires_at")
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  creditLedger  CreditLedger[]
+
+  @@map("users")
+}
+
+model CreditLedger {
+  id          String       @id @default(uuid())
+  userId      String       @map("user_id")
+  delta       Int          // Positive for top-up/bonus, negative for extraction/export
+  reason      String       // INITIAL_TRIAL, TOPUP_15, PRO_MONTHLY_BONUS, VISUAL_EXTRACTION, BLUEPRINT_EXPORT
+  refId       String       @unique @map("ref_id") // Idempotency key / Order ID
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  royaltyLogs RoyaltyLog[]
+
+  @@index([userId, createdAt])
+  @@map("credit_ledger")
+}
+
+model Motif {
+  id                String         @id
+  name              String
+  traditionType     TraditionType  @map("tradition_type")
+  originRegion      String         @map("origin_region")
+  sanggarId         String?        @map("sanggar_id")
+  sanggarName       String         @map("sanggar_name")
+  mouRef            String         @map("mou_ref")
+  curationStatus    CurationStatus @default(OPEN_LITERATURE) @map("curation_status")
+  isOptedOut        Boolean        @default(false) @map("is_opted_out")
+  philosophySummary String         @map("philosophy_summary")
+  sourceCitation    String         @map("source_citation")
+  verifiedBy        String         @map("verified_by")
+  defaultParamsJson Json           @map("default_params_json")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+
+  pakemRules        PakemRule[]
+  royaltyLogs       RoyaltyLog[]
+
+  @@index([traditionType, isOptedOut])
+  @@map("motifs")
+}
+
+model PakemRule {
+  id             String      @id @default(uuid())
+  motifId        String      @map("motif_id")
+  productType    String      @map("product_type") // kemeja_formal, busana_adat, tote_bag, kemasan, alas_kaki
+  status         PakemStatus
+  philosophyText String      @map("philosophy_text")
+  recommendation String
+  verifiedBy     String      @map("verified_by")
+  sourceCitation String      @map("source_citation")
+
+  motif          Motif       @relation(fields: [motifId], references: [id], onDelete: Cascade)
+
+  @@unique([motifId, productType])
+  @@map("pakem_rules")
+}
+
+model RoyaltyLog {
+  id             String       @id @default(uuid())
+  sanggarId      String       @map("sanggar_id")
+  motifId        String       @map("motif_id")
+  creditLedgerId String       @map("credit_ledger_id")
+  amountIdr      Int          @map("amount_idr")
+  payoutStatus   PayoutStatus @default(PENDING) @map("payout_status")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  motif          Motif        @relation(fields: [motifId], references: [id])
+  creditLedger   CreditLedger @relation(fields: [creditLedgerId], references: [id])
+
+  @@index([sanggarId, payoutStatus])
+  @@map("royalty_logs")
+}
